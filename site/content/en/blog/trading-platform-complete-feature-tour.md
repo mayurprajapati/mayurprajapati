@@ -10,7 +10,7 @@ The Trading Platform is a personal, LAN-hosted market-intelligence system for In
 
 - **tradepy** — a Python/Flask backend that owns every query, every score, and every screener. It reads a shared PostgreSQL/TimescaleDB database, runs a scheduler of nightly and intraday jobs, and exposes everything over a REST API.
 - **trading-client-web** — a React/Vite dashboard, the "Tactical Cockpit," that renders that API as a dense, instrument-grade UI with 38 routes.
-- **trading-client-chrome-ext** — a Chrome extension that overlays the same intelligence directly onto a broker's web platform (Fyers), plus a side quest in silently bypassing a paid fundamentals vendor's login screen.
+- **trading-client-chrome-ext** — a Chrome extension that overlays the same intelligence directly onto a broker's web platform (Fyers).
 
 What follows is an exhaustive tour of what each of the three actually does — every screener's real thresholds, every dashboard page, every extension feature — pulled directly from the source rather than from what the READMEs claim. A few things below are dead code or features that are wired up but not yet reachable from any UI; those are called out explicitly rather than swept under the rug, because "what's actually shipped vs. what's aspirational" is itself useful information about how a solo project like this evolves.
 
@@ -253,7 +253,7 @@ The Chrome extension is a Manifest V3 build that layers the platform's intellige
 Clicking the toolbar icon opens Chrome's side panel, not a popup — a persistent trading-intelligence dock with three tabs:
 
 - **Fundamentals** (default) — a header card with sector/industry chips and an earnings-due-date badge color-coded by urgency, a circular Master Score ring, a one-click watchlist toggle that auto-selects the correct Fyers watchlist shelf (F&O / Large / Mid / Small Cap) based on the stock's own classification, a compact EPS/Price/Buyer-Demand/Group-Rank grid, a seven-year annual statement view, a top-investors list, an interactive ownership-pattern bar chart, and the company's MSI-sourced description.
-- **Settings** — currently one toggle: automatically bypass MarketSmith India's login screen by injecting a premium session token (see below).
+- **Settings** — extension preferences.
 - **Alerts** — fully built (per-alert cards showing trigger direction and a technical-distance grid) but, as of this scan, not reachable from the panel's own navigation bar — a real, verifiable piece of work-in-progress functionality rather than a claimed feature.
 
 A lightweight content script tracks whatever symbol is currently on-screen by watching the broker's own TradingView-powered chart widget for DOM mutations, and broadcasts every change to the side panel so it always reflects the chart the user is actually looking at — no polling, no manual symbol entry.
